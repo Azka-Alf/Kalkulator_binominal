@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Distribusi Binomial</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='katex/katex.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="wrap top">
+  <strong>Distribusi Binomial</strong>
+  <nav><a href="#langkah-bagian">Penyelesaian</a><a href="#kasus">Studi kasus</a><a href="#tabel-bagian">Tabel</a><a href="#rumus-bagian">Rumus</a></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+  <div class="kiri">
+  <form id="form" novalidate>
+    <h1>
+      Dari <input id="n" inputmode="numeric" value="10" aria-label="Jumlah percobaan n"> percobaan
+      dengan peluang sukses <input id="p" inputmode="decimal" value="0.5" aria-label="Peluang sukses p">,
+      berapa peluang terjadi
+      <select id="mode" aria-label="Jenis peluang">
+        <option value="tepat">tepat</option>
+        <option value="palingBanyak">paling banyak</option>
+        <option value="palingSedikit">paling sedikit</option>
+        <option value="kurangDari">kurang dari</option>
+        <option value="lebihDari">lebih dari</option>
+        <option value="antara">antara</option>
+      </select>
+      <input id="k" inputmode="numeric" value="5" aria-label="Jumlah sukses k">
+      <span id="rentang-b" hidden>sampai <input id="b" inputmode="numeric" value="7" aria-label="Batas atas"></span>
+      sukses?
+    </h1>
+    <div class="presets">Coba contoh:
+      {% for x in presets %}<button type="button" data-n="{{ x.n }}" data-p="{{ x.p }}" data-k="{{ x.k }}">{{ x.nama }}</button>{% endfor %}
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+
+  <section id="hasil" aria-live="polite">
+    <div class="answer">
+      <p class="notation" id="notasi"></p>
+      <p class="value" id="nilai"></p>
+      <p id="persen"></p>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </section>
+
+  </div>
+  <div class="kanan">
+  <section id="animasi" aria-label="Animasi penyelesaian">
+    <div id="anim-rumus"></div>
+    <svg></svg>
+    <div class="kontrol">
+      <button type="button" id="anim-putar">Putar</button>
+      <input type="range" id="anim-geser" min="0" max="1000" value="0" aria-label="Geser animasi">
+    </div>
+    <p class="legenda"><span class="ya"></span> sukses <span class="tidak"></span> gagal <em id="anim-arti"></em></p>
+    <p class="note" id="anim-ket"></p>
+  </section>
+
+  <figure>
+    <svg id="chart" role="img" aria-label="Grafik peluang tiap jumlah sukses"></svg>
+    <figcaption>Batang emas adalah peluang yang sedang dihitung, garis putus-putus adalah rata-rata. Klik batang untuk memilih k.</figcaption>
+  </figure>
+
+  </div>
+  </div>
+
+  <div class="dua">
+  <section id="langkah-bagian">
+    <h2>Penyelesaian</h2>
+    <ol id="langkah"></ol>
+    <p class="note" id="pendekatan"></p>
+  </section>
+
+  <section id="kasus">
+    <h2>Studi kasus</h2>
+    <p>Soal cerita dibuat AI dari nilai n, p, dan k di atas. Jawabannya dihitung aplikasi.</p>
+    <form id="form-kasus" class="case-form">
+      <label>Topik <input id="topik" maxlength="100" placeholder="kontrol kualitas pabrik"></label>
+      <label>Tingkat <select id="tingkat"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
+      <button id="buat">Buat studi kasus</button>
+    </form>
+    <p id="status" role="status"></p>
+    <article id="studi" hidden></article>
+  </section>
+
+  </div>
+
+  <div class="dua">
+  <section id="tabel-bagian">
+    <h2>Tabel distribusi</h2>
+    <p><a id="csv" href="#">Unduh tabel lengkap (CSV)</a></p>
+    <div class="table-scroll">
+      <table><thead><tr><th>k</th><th>P(X = k)</th><th>P(X ≤ k)</th><th>P(X ≥ k)</th></tr></thead><tbody id="tabel"></tbody></table>
+    </div>
+  </section>
+
+  <section id="rumus-bagian">
+    <h2>Rumus</h2>
+    <dl id="rumus"></dl>
+  </section>
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='katex/katex.min.js') }}"></script>
+<script src="{{ url_for('static', filename='animation.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
