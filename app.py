@@ -11,7 +11,7 @@ import binomial as bn
 from case_study import ai_config, case_study, parse_options
 
 load_dotenv(Path(__file__).with_name(".env"))
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 app.json.sort_keys = False
 
